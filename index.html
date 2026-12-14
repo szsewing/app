@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SZ Sewing</title>
+<meta name="apple-mobile-web-app-title" content="SZ Sewing">
+<meta name="application-name" content="SZ Sewing">
+<meta name="theme-color" content="#63001F">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<script>
+  // The front door of the SZ Sewing app. Opened from the home-screen icon (?go=1), it goes straight into the app.
+  // Opened from a link or the QR code, it shows how to add the icon, and sets ?go=1 so the icon the phone saves opens the app.
+  var APP = 'https://script.google.com/macros/s/AKfycbzf-AijpaxyHDRBuamwdiRe8IB2njVjZTuxWdnO0BKMEBDBrPzPC4rZ0Ntsv8jBjYqUlQ/exec';
+  if (/[?&]go=1\b/.test(location.search)) location.replace(APP);
+</script>
+<style>
+  :root { --ruby:#63001F; --ink:#FBEAF0; --dot:#E3A9BC; --brand:#86003F; --bg:#F6ECEF; --text:#2A0E16; --muted:#7A5A63; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { background:var(--ruby); color:var(--ink); padding:22px 20px 20px; display:flex; align-items:center; gap:14px; }
+  header img { width:56px; height:56px; border-radius:13px; }
+  header h1 { margin:0; font:900 30px/1 Georgia, serif; letter-spacing:-.02em; }
+  header h1 span { color:var(--dot); }
+  main { max-width:520px; margin:0 auto; padding:18px 16px 40px; }
+  .card { background:var(--card); border-radius:16px; padding:16px 18px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  h2 { margin:0 0 4px; font-size:20px; }
+  p { margin:6px 0; }
+  .muted { color:var(--muted); font-size:14px; }
+  .step { display:flex; gap:12px; align-items:flex-start; margin:12px 0; }
+  .n { flex:0 0 30px; height:30px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; display:grid; place-items:center; }
+  .btn { display:block; text-align:center; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; font-size:18px; padding:15px; border-radius:12px; margin:16px 0 4px; }
+  details summary { cursor:pointer; color:var(--muted); }
+  .going { text-align:center; padding:60px 20px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header><img src="apple-touch-icon.png" alt=""><h1>SZ Sewing<span>.</span></h1></header>
+<main id="going" class="going hidden">
+  <p>Opening the SZ Sewing app…</p>
+  <a class="btn" id="goLink" href="#">Open the app</a>
+</main>
+<main id="install">
+  <div class="card">
+    <h2>Put the app on your phone</h2>
+    <p>Do this once. After that, tap the SZ Sewing icon on your home screen.</p>
+    <p class="muted">Already have an old grey "S" icon? Press and hold it, remove it, then follow these steps.</p>
+  </div>
+  <div class="card" id="iphone">
+    <h2>iPhone</h2>
+    <div class="step"><span class="n">1</span><div>Make sure this page is open in <b>Safari</b>. If you opened it from WhatsApp, tap the compass or "Open in Safari".</div></div>
+    <div class="step"><span class="n">2</span><div>Tap the <b>Share</b> button: the square with an arrow pointing up.</div></div>
+    <div class="step"><span class="n">3</span><div>Scroll down and tap <b>Add to Home Screen</b>.</div></div>
+    <div class="step"><span class="n">4</span><div>Tap <b>Add</b>. The maroon SZ icon is now on your home screen.</div></div>
+  </div>
+  <div class="card" id="android">
+    <h2>Android phone</h2>
+    <div class="step"><span class="n">1</span><div>Make sure this page is open in <b>Chrome</b>. If you opened it from WhatsApp, tap the three dots and choose "Open in Chrome".</div></div>
+    <div class="step"><span class="n">2</span><div>Tap the three dots at the top right.</div></div>
+    <div class="step"><span class="n">3</span><div>Tap <b>Add to home screen</b> (it may say "Install app"), then <b>Add</b>.</div></div>
+  </div>
+  <a class="btn" id="openNow" href="#">Open the app now</a>
+  <p class="muted" style="text-align:center">You can also just use it in the browser.</p>
+</main>
+<script>
+  document.getElementById('goLink').href = APP;
+  document.getElementById('openNow').href = APP;
+  if (/[?&]go=1\b/.test(location.search)) {
+    document.getElementById('install').className = 'hidden';
+    document.getElementById('going').className = 'going';
+  } else {
+    // Show this phone's steps first.
+    if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      var a = document.getElementById('android'), i = document.getElementById('iphone');
+      i.parentNode.insertBefore(a, i);
+    }
+    // The home-screen icon saves this address, so it opens the app directly.
+    try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+  }
+</script>
+</body>
+</html>
