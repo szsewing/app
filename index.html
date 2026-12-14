@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SZ Sewing</title>
 <meta name="apple-mobile-web-app-title" content="SZ Sewing">
 <meta name="application-name" content="SZ Sewing">
@@ -11,10 +14,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <script>
-  // The front door of the SZ Sewing app. Opened from the home-screen icon (?go=1), it goes straight into the app.
+  // The front door of the SZ Sewing app. Opened from the home-screen icon (?go=1), it shows the app full screen.
+  // The app is shown inside this page (not opened as Google's page), so the phone shows no browser bars over it.
   // Opened from a link or the QR code, it shows how to add the icon, and sets ?go=1 so the icon the phone saves opens the app.
   var APP = 'https://script.google.com/macros/s/AKfycbzf-AijpaxyHDRBuamwdiRe8IB2njVjZTuxWdnO0BKMEBDBrPzPC4rZ0Ntsv8jBjYqUlQ/exec';
-  if (/[?&]go=1\b/.test(location.search)) location.replace(APP);
+  var GO = /[?&]go=1\b/.test(location.search);
+  if (GO) document.documentElement.className = 'run';
 </script>
 <style>
   :root { --ruby:#63001F; --ink:#FBEAF0; --dot:#E3A9BC; --brand:#86003F; --bg:#F6ECEF; --text:#2A0E16; --muted:#7A5A63; --card:#fff; }
@@ -35,14 +40,19 @@
   details summary { cursor:pointer; color:var(--muted); }
   .going { text-align:center; padding:60px 20px; }
   .hidden { display:none; }
+  /* Running the app: full screen, clear of the iPhone's notch at the top and home bar at the bottom. */
+  #run { display:none; }
+  html.run, html.run body { height:100%; overflow:hidden; background:#fff; }
+  html.run header, html.run main { display:none; }
+  html.run #run { display:block; }
+  #topbar { position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:var(--ruby); }
+  #frame { position:fixed; left:0; right:0; top:env(safe-area-inset-top); bottom:env(safe-area-inset-bottom);
+           width:100%; height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border:0; background:#fff; }
 </style>
 </head>
 <body>
 <header><img src="apple-touch-icon.png" alt=""><h1>SZ Sewing<span>.</span></h1></header>
-<main id="going" class="going hidden">
-  <p>Opening the SZ Sewing app…</p>
-  <a class="btn" id="goLink" href="#">Open the app</a>
-</main>
+<div id="run"><div id="topbar"></div></div>
 <main id="install">
   <div class="card">
     <h2>Put the app on your phone</h2>
@@ -66,11 +76,11 @@
   <p class="muted" style="text-align:center">You can also just use it in the browser.</p>
 </main>
 <script>
-  document.getElementById('goLink').href = APP;
-  document.getElementById('openNow').href = APP;
-  if (/[?&]go=1\b/.test(location.search)) {
-    document.getElementById('install').className = 'hidden';
-    document.getElementById('going').className = 'going';
+  document.getElementById('openNow').href = '?go=1';
+  if (GO) {
+    var f = document.createElement('iframe');
+    f.id = 'frame'; f.src = APP; f.title = 'SZ Sewing'; f.allow = 'clipboard-write';
+    document.getElementById('run').appendChild(f);
   } else {
     // Show this phone's steps first.
     if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) {

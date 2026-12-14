@@ -3,7 +3,7 @@
   "short_name": "SZ Sewing",
   "start_url": "./?go=1",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#63001F",
   "theme_color": "#63001F",
   "icons": [
