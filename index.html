@@ -16,9 +16,11 @@
 <script>
   // The front door of the SZ Sewing app. Opened from the home-screen icon (?go=1), it shows the app full screen.
   // The app is shown inside this page (not opened as Google's page), so the phone shows no browser bars over it.
-  // Opened from a link or the QR code, it shows how to add the icon, and sets ?go=1 so the icon the phone saves opens the app.
+  // Opened on a phone from a link or the QR code, it shows how to add the icon, and sets ?go=1 so the icon the phone saves opens the app.
   var APP = 'https://script.google.com/macros/s/AKfycbzf-AijpaxyHDRBuamwdiRe8IB2njVjZTuxWdnO0BKMEBDBrPzPC4rZ0Ntsv8jBjYqUlQ/exec';
-  var GO = /[?&]go=1\b/.test(location.search);
+  // A computer (not a phone or tablet) always goes straight into the app.
+  var PHONE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var GO = /[?&]go=1\b/.test(location.search) || !PHONE;
   if (GO) document.documentElement.className = 'run';
 </script>
 <style>
